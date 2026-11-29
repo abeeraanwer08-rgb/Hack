@@ -96,7 +96,18 @@ Weighted blending and stacking looked better on the data used for selection but 
 5. `tax_compliance_status`
 6. `loan_purpose` and `business_type`
 
-<!-- TODO: add EBM shape-function observations from ebm_effects.png -->
+**How each driver changes risk** (EBM shape functions; contribution to default log-odds, where positive means riskier):
+
+| Feature | Learned effect |
+|---|---|
+| `debt_to_equity_ratio` | Flat and protective up to about 2.5 (−0.7 to 0). Risk rises steeply above 3: +0.6 at 3.0, +2.8 at 4.0, +7 above 5. This is the main cliff in the data. |
+| `credit_score` | A step change near 650–670. Below it risk is elevated (+0.9 to +1.9); above it risk is lower (−0.3 to −0.6). |
+| `collateral_cov` | Risk falls steadily as the loan becomes better secured: +0.5 when collateral covers under half the loan, −1.1 at 1.65× coverage. |
+| `cash_reserve_months` | High risk with under about 1.5 months of reserves (+1.2 at 0.3 months). Flat beyond about 3 months. |
+| `tax_compliance_status` | Compliant −0.30, Delayed filings +0.50, Under review +1.18, Non-compliant +1.68. |
+| `collat_missing` | An unsecured application adds +0.79, against −0.23 when collateral is present. |
+
+These shapes match lending intuition. They also explain why shallow models win: the risk comes from a few threshold effects that add up, not from complex interactions.
 
 **Error analysis** (out-of-fold, final blend):
 - **Calibration is good:** within each predicted-probability bin, the actual default rate matches (e.g. 0.4–0.5 → 0.486; 0.9–1.0 → 0.990).
@@ -111,7 +122,7 @@ Weighted blending and stacking looked better on the data used for selection but 
 - `solution.py` (also provided as a notebook) runs end to end: raw files → features → 3×5 CV for 5 models → blend → threshold → `submission.csv` → SHAP importance plot.
 - All random seeds are fixed (42, plus 7 and 2024 for the seed-averaged LightGBM/XGBoost).
 - Library versions are in `requirements.txt`: pandas 2.2.3, numpy 2.4.6, scikit-learn 1.6.1, lightgbm 4.6.0, xgboost 3.4.1, catboost 1.2.10, interpret-core 0.7.8.
-- Runtime is about 10–15 minutes on a Colab CPU.
+- Runtime is about 3–5 minutes on a Colab CPU.
 
 ## 8. AI tool disclosure, pretrained models and compute
 
