@@ -82,6 +82,8 @@ A second, larger feature set (missing flags for every column and 8 interaction t
 | Weight-searched blend (4 models) | 0.8266 (in-sample 0.8282, overfit) |
 | Stacking (logistic-regression meta-model, nested CV) | 0.8244 |
 
+**Other model families:** scikit-learn HistGradientBoosting (LORO F1 0.8203), Random Forest (0.8086) and Extra Trees (0.8062) were weaker than the shallow boosters. Adding them to the final blend changed LORO F1 by +0.0001 (HGB, noise) or lowered it (RF −0.0037, ET −0.0025), so they were not used.
+
 Weighted blending and stacking looked better on the data used for selection but worse on held-out repeats, so we chose the **simple equal-weight average**.
 
 **Threshold:** F1 stays between 0.8267 and 0.8286 for thresholds 0.37–0.41, so the choice of 0.393 is stable. The default 0.5 threshold gave a lower score (0.8201 for the earlier 2-model blend).
