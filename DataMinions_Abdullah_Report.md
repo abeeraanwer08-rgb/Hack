@@ -1,7 +1,7 @@
 # FinVantage SME Credit Default Risk — Technical Report
 
-**Team:** Data Minions · **Leader:** Abdullah
-**Competition:** Capital Youth Expo 2026 · Applied AI/ML Challenge (Competition 06)
+**Team:** Data Minions · **Leader:** Abdullah  
+**Competition:** Capital Youth Expo 2026 · Applied AI/ML Challenge (Competition 06)  
 **Task:** Binary classification of working-capital loan default (`default_risk`), evaluated by Macro F1
 
 ---
@@ -89,6 +89,7 @@ Weighted blending and stacking looked better on the data used for selection but 
 ## 6. Interpretability and error analysis
 
 **Main drivers** (consistent across LightGBM SHAP, permutation importance and EBM):
+
 1. `debt_to_equity_ratio`, the strongest driver in all three methods
 2. `credit_score`
 3. `collateral_cov` and `collateral_value`, plus the `collat_missing` flag
@@ -110,6 +111,7 @@ Weighted blending and stacking looked better on the data used for selection but 
 These shapes match lending intuition. They also explain why shallow models win: the risk comes from a few threshold effects that add up, not from complex interactions.
 
 **Error analysis** (out-of-fold, final blend):
+
 - **Calibration is good:** within each predicted-probability bin, the actual default rate matches (e.g. 0.4–0.5 → 0.486; 0.9–1.0 → 0.990).
 - **Missed defaults look like safe borrowers:** 178 of 436 false negatives score below 0.15. Compared with the defaults we catch, they have much lower debt-to-equity, higher credit scores and fewer payment delays.
 - **Where the misses are:** they concentrate in "clean" segments. Applicants who never use an overdraft have F1 0.749, and tax-compliant applicants have F1 0.788.
@@ -127,9 +129,9 @@ These shapes match lending intuition. They also explain why shallow models win: 
 ## 8. AI tool disclosure, pretrained models and compute
 
 - **AI assistance:** we used **Claude (Anthropic)** through its interactive chat interface (Claude Code) for coding assistance, debugging, experiment planning and drafting this report.
-  - Every suggestion was run, checked and understood by the team.
-  - All scores in this report come from our own runs.
-  - With the organizers' permission, the competition files were shared with the assistant. The assistant also test-ran the final `solution.py` in its own sandbox to check that it reproduces our results.
+    - Every suggestion was run, checked and understood by the team.
+    - All scores in this report come from our own runs.
+    - With the organizers' permission, the competition files were shared with the assistant. The assistant also test-ran the final `solution.py` in its own sandbox to check that it reproduces our results.
 - **No programmatic LLM use:** no LLM API, SDK or automated prompting was used anywhere in the pipeline.
 - **Pretrained models:** none. Every model was trained from scratch on `train.csv`.
 - **External data:** none.
