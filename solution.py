@@ -47,7 +47,7 @@ for c in cat_cols:
     X_test[c] = pd.Categorical(X_test[c], categories=X[c].cat.categories)
 def as_str(d):                      # CatBoost / EBM take string categories
     d = d.copy()
-    for c in cat_cols: d[c] = d[c].astype(str)
+    for c in cat_cols: d[c] = d[c].astype(object).fillna("nan").astype(str)  # same on any pandas version
     return d
 X_s, X_test_s = as_str(X), as_str(X_test)
 
